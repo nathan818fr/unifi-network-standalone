@@ -7,4 +7,4 @@ runs:
     # Else installing a tool re-locks them all, which can change mise.lock.
     - shell: bash
       run: printf 'MISE_LOCKED=1\n' >>"$GITHUB_ENV"
-    - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+    - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
