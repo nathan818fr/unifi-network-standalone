@@ -13,9 +13,9 @@ RUN CGO_ENABLED=0 GOARCH=$TARGETARCH go build -trimpath -ldflags='-s -w' \
 # Downloads run natively, whatever the target architecture.
 FROM --platform=$BUILDPLATFORM docker.io/library/debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS fetch
 # Ubiquiti's feed lists the same .deb under uos-deb13-amd64 and uos-deb13-arm64.
-ARG UNIFI_VERSION=11.0.104
-ARG UNIFI_DEB_URL=https://fw-download.ubnt.com/data/unifi/6a2b-uos-deb13-amd64-11.0.104-37279-1-8369db7e-bc57-520b-b8be-fbdf9b734bda.deb
-ARG UNIFI_DEB_SHA256=bbbd07c092fac8ae03517f8304fee3c1cddc3a8a6dccd540ad60305c548f85dd
+ARG UNIFI_VERSION=11.1.61
+ARG UNIFI_DEB_URL=https://fw-download.ubnt.com/data/unifi/80d2-uos-deb13-amd64-11.1.61-38169-1-8703feb2-9c14-5685-8c5f-6e306d29d752.deb
+ARG UNIFI_DEB_SHA256=3f83b641128fac9f8ef7516ad2d42cb7d329a5b88ce7cba7689bb0fd733ba1c2
 # A newer Debian snapshot than the base image's, such as 20261112T000000Z, for a fix that can't wait
 # for Debian's next base image. It stops mattering once the base image is newer.
 ARG DEBIAN_SNAPSHOT_MIN=
