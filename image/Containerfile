@@ -1,7 +1,7 @@
 # UniFi Network as UniFi OS Server starts it, without its other services: the app, a small stand-in
 # for unifi-core, Java, Postgres and (for migrations) MongoDB.
 
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.4@sha256:205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf AS build
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS build
 ARG TARGETARCH
 WORKDIR /src
 COPY go.mod ./
@@ -36,7 +36,7 @@ RUN base="$(sed -nE 's|^# http://snapshot\.debian\.org/archive/debian/([0-9T]+Z)
   && apt-get install -y --no-install-recommends binutils ca-certificates curl unzip xz-utils \
   && /build/fetch.sh
 
-FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa AS java
+FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a AS java
 
 # Same major version as UniFi OS, only used to migrate old backups: never reachable from outside, and
 # its build for arm64 needs this old OpenSSL, which Debian 13 no longer has. 5.0 and later can't run
