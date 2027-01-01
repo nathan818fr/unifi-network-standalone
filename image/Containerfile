@@ -11,7 +11,7 @@ RUN CGO_ENABLED=0 GOARCH=$TARGETARCH go build -trimpath -ldflags='-s -w' \
   -o /build/unifi-standalone ./cmd/unifi-standalone
 
 # Downloads run natively, whatever the target architecture.
-FROM --platform=$BUILDPLATFORM docker.io/library/debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS fetch
+FROM --platform=$BUILDPLATFORM docker.io/library/debian:trixie-20261218-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS fetch
 # Ubiquiti's feed lists the same .deb under uos-deb13-amd64 and uos-deb13-arm64.
 ARG UNIFI_VERSION=11.1.61
 ARG UNIFI_DEB_URL=https://fw-download.ubnt.com/data/unifi/80d2-uos-deb13-amd64-11.1.61-38169-1-8703feb2-9c14-5685-8c5f-6e306d29d752.deb
@@ -43,7 +43,7 @@ FROM docker.io/library/eclipse-temurin:25.0.5.1_2-jre@sha256:4ed132f6832e9804b12
 # on a Raspberry Pi 4.
 FROM docker.io/library/mongo:3.6.23@sha256:146c1fd999a660e697aac40bc6da842b005c7868232eb0b7d8996c8f3545b05d AS mongo
 
-FROM docker.io/library/debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM docker.io/library/debian:trixie-20261218-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 ARG POSTGRES_MAJOR=18
 # PGDG's packages aren't in Debian's snapshots. All of these must move together, and libpq5 would
 # otherwise follow PGDG's next major version.
